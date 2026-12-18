@@ -505,6 +505,63 @@ h2{
   font-size:.96rem;
 }
 
+/* all products banner */
+.all-link{
+  display:grid;
+  gap:16px;
+  margin-top:22px;
+  padding:clamp(20px,3vw,28px) clamp(20px,3.4vw,32px);
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--card-line);
+  box-shadow:var(--shadow);
+  text-decoration:none;
+  color:var(--ink);
+  transition:transform .12s ease;
+}
+
+.all-link:active{ transform:translateY(1px); }
+
+.all-link .all-title{
+  display:block;
+  font-family:var(--serif);
+  font-size:clamp(1.18rem, 1.05rem + .5vw, 1.4rem);
+  font-weight:600;
+  line-height:1.45;
+  color:var(--ink);
+}
+
+.all-link .all-sub{
+  display:block;
+  margin-top:8px;
+  color:var(--ink-2);
+  font-size:.97rem;
+}
+
+.all-link .all-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  justify-self:start;
+  min-height:52px;
+  padding:0 24px;
+  border-radius:999px;
+  background:linear-gradient(178deg, var(--btn-1), var(--btn-2));
+  color:var(--btn-ink);
+  font-family:var(--serif);
+  font-size:1.04rem;
+  font-weight:600;
+  box-shadow:0 14px 24px -14px rgba(50,30,15,.8), inset 0 1px 0 rgba(255,240,220,.32);
+}
+
+.all-link .all-btn svg{ width:19px; height:19px; flex:none; }
+
+@media (min-width:760px){
+  .all-link{ grid-template-columns:1fr auto; align-items:center; gap:28px; }
+  .all-link .all-btn{ justify-self:end; white-space:nowrap; }
+}
+
 /* other items */
 
 .others{
@@ -930,6 +987,14 @@ h2{
       </article>
     </div>
     <div class="plank" aria-hidden="true"></div>
+
+    <a class="all-link" href="https://smartstore.naver.com/lifehealth-or-kr/category/ALL">
+      <span class="all-text">
+        <span class="all-title">전체 제품 보기</span>
+        <span class="all-sub">네이버 스마트스토어에 등록된 생명과건강 전체 상품을 한눈에 보실 수 있습니다.</span>
+      </span>
+      <span class="all-btn">스마트스토어 전체상품 보러 가기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
   </section>
 
   <section aria-labelledby="others-title">
