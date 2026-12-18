@@ -478,6 +478,24 @@ h2{
   box-shadow:0 14px 22px -16px rgba(50,30,15,.85), inset 0 0 0 1px rgba(96,64,36,.12);
 }
 
+/* 제품 사진을 누르면 스마트스토어 상품 페이지로 */
+.jar .photo a{
+  display:block;
+  border-radius:12px;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .12s ease, transform .12s ease;
+}
+
+.jar .photo a:active{
+  opacity:.82;
+  transform:scale(.985);
+}
+
+.jar .photo a:focus-visible{
+  outline:2px solid var(--clay);
+  outline-offset:3px;
+}
+
 .jar .elem{
   width:48px;
   height:48px;
@@ -596,6 +614,22 @@ h2{
   width:100%;
   height:100%;
   object-fit:cover;
+}
+
+/* 제품 사진을 누르면 스마트스토어 상품 페이지로 */
+.prod .media a{
+  display:block;
+  width:100%;
+  height:100%;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .12s ease;
+}
+
+.prod .media a:active{ opacity:.82; }
+
+.prod .media a:focus-visible{
+  outline:2px solid var(--clay);
+  outline-offset:-3px;
 }
 
 .prod .body{
@@ -1051,7 +1085,9 @@ h2{
           <p class="desc">나무처럼 뻗어 나가는 기운. 새로 자라나는 힘을 북돋는 결입니다.</p>
         </div>
         <figure class="photo">
-          <img src="giwon-mok.jpg" width="450" height="600" loading="lazy" alt="기원목 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/12527035009" aria-label="기원목 — 스마트스토어에서 보기">
+            <img src="giwon-mok.jpg" width="450" height="600" loading="lazy" alt="기원목 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          </a>
         </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12527035009">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
@@ -1064,7 +1100,9 @@ h2{
           <p class="desc">따뜻하게 피어오르는 기운. 몸을 덥히고 힘을 모으는 결입니다.</p>
         </div>
         <figure class="photo">
-          <img src="giwon-hwa.jpg" width="450" height="600" loading="lazy" alt="기원화 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/12529366102" aria-label="기원화 — 스마트스토어에서 보기">
+            <img src="giwon-hwa.jpg" width="450" height="600" loading="lazy" alt="기원화 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          </a>
         </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12529366102">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
@@ -1077,7 +1115,9 @@ h2{
           <p class="desc">품어 안고 가운데를 잡는 기운. 먹은 것을 받아들이는 결입니다.</p>
         </div>
         <figure class="photo">
-          <img src="giwon-to.jpg" width="450" height="600" loading="lazy" alt="기원토 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/12529976550" aria-label="기원토 — 스마트스토어에서 보기">
+            <img src="giwon-to.jpg" width="450" height="600" loading="lazy" alt="기원토 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          </a>
         </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12529976550">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
@@ -1090,7 +1130,9 @@ h2{
           <p class="desc">거두어 매듭짓는 기운. 흩어지지 않게 단단히 다스리는 결입니다.</p>
         </div>
         <figure class="photo">
-          <img src="giwon-geum.jpg" width="450" height="600" loading="lazy" alt="기원금 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/12533358406" aria-label="기원금 — 스마트스토어에서 보기">
+            <img src="giwon-geum.jpg" width="450" height="600" loading="lazy" alt="기원금 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          </a>
         </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12533358406">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
@@ -1103,7 +1145,9 @@ h2{
           <p class="desc">깊이 흐르며 모으는 기운. 채우고 가라앉히는 결입니다.</p>
         </div>
         <figure class="photo">
-          <img src="giwon-su.jpg" width="450" height="600" loading="lazy" alt="기원수 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/12533982596" aria-label="기원수 — 스마트스토어에서 보기">
+            <img src="giwon-su.jpg" width="450" height="600" loading="lazy" alt="기원수 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          </a>
         </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12533982596">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
@@ -1116,7 +1160,9 @@ h2{
           <p class="desc">위에서 밝게 비추는 기운. 몸의 윗부분 흐름을 살피는 결입니다.</p>
         </div>
         <figure class="photo">
-          <img src="giwon-sanghwa.jpg" width="450" height="600" loading="lazy" alt="기원상기 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/12534071927" aria-label="기원상기 — 스마트스토어에서 보기">
+            <img src="giwon-sanghwa.jpg" width="450" height="600" loading="lazy" alt="기원상기 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+          </a>
         </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12534071927">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
@@ -1152,7 +1198,9 @@ h2{
     <div class="grid grid-prod">
       <article class="prod">
         <div class="media">
-          <img src="salt.jpg" width="640" height="400" alt="자하순소금 340시간 스틱과 박스 제품 사진">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/12539745216" aria-label="자하순소금 340시간 — 스마트스토어에서 보기">
+            <img src="salt.jpg" width="640" height="400" alt="자하순소금 340시간 스틱과 박스 제품 사진">
+          </a>
         </div>
         <div class="body">
           <p class="kind">건강식품</p>
@@ -1164,7 +1212,9 @@ h2{
 
       <article class="prod">
         <div class="media">
-          <img src="chamot.png" width="640" height="400" alt="‘참옻사랑 100’ 제품 상자 — 크라프트지 상자에 ‘옻 빛은 참옻사랑’ 붓글씨와 참옻나무 잎이 그려져 있다">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/12528102779" aria-label="참옻사랑 100 — 스마트스토어에서 보기">
+            <img src="chamot.png" width="640" height="400" alt="‘참옻사랑 100’ 제품 상자 — 크라프트지 상자에 ‘옻 빛은 참옻사랑’ 붓글씨와 참옻나무 잎이 그려져 있다">
+          </a>
         </div>
         <div class="body">
           <p class="kind">건강식품</p>
@@ -1176,7 +1226,9 @@ h2{
 
       <article class="prod">
         <div class="media">
-          <img src="yeast.jpg" width="640" height="400" alt="엥게비타 영양효모 플레이크 제품 파우치 사진">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/13412509773" aria-label="엥게비타 영양효모 — 스마트스토어에서 보기">
+            <img src="yeast.jpg" width="640" height="400" alt="엥게비타 영양효모 플레이크 제품 파우치 사진">
+          </a>
         </div>
         <div class="body">
           <p class="kind">건강식품</p>
@@ -1188,7 +1240,9 @@ h2{
 
       <article class="prod">
         <div class="media">
-          <img src="honey.png" width="640" height="400" alt="유리병에 담긴 국산 잡화꿀 — 뚜껑을 닫은 병 안으로 진한 호박색 꿀이 보인다">
+          <a href="https://smartstore.naver.com/lifehealth-or-kr/products/13632603708" aria-label="국산 100% 숙성꿀 (국산잡화꿀) — 스마트스토어에서 보기">
+            <img src="honey.png" width="640" height="400" alt="유리병에 담긴 국산 잡화꿀 — 뚜껑을 닫은 병 안으로 진한 호박색 꿀이 보인다">
+          </a>
         </div>
         <div class="body">
           <p class="kind">건강식품</p>
