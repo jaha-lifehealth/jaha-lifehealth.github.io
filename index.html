@@ -213,6 +213,64 @@ h1,h2,h3{ font-family:var(--serif); font-weight:600; letter-spacing:-.01em; }
 
 .btn-call .glyph{ width:23px; height:23px; flex:none; }
 
+/* 전화 상담 버튼과 카카오 상담 버튼을 세로로 나란히 */
+
+.cta-btns{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.cta-btns .btn-call{ margin-top:0; }
+
+.hero .cta-btns{ margin-top:28px; }
+
+.btn-kakao{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:60px;
+  padding:0 26px;
+  border-radius:999px;
+  background:linear-gradient(180deg, #FFEA4A 0%, #FEE500 55%, #F4D900 100%);
+  color:#3C1E1E;
+  border:1px solid rgba(60,30,30,.28);
+  text-decoration:none;
+  font-family:var(--serif);
+  font-size:1.06rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  box-shadow:0 14px 24px -14px rgba(88,60,10,.6), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.btn-kakao .glyph{ width:24px; height:24px; flex:none; }
+
+.btn-kakao:active{
+  transform:translateY(1px);
+  filter:brightness(.97);
+  box-shadow:0 6px 14px -10px rgba(88,60,10,.7), inset 0 2px 5px rgba(90,60,10,.18);
+}
+
+.btn-kakao:focus-visible{ outline:2px solid var(--clay); outline-offset:3px; }
+
+@media (max-width:430px){
+  .btn-kakao{
+    gap:9px;
+    padding:0 20px;
+  }
+  .btn-kakao .glyph{ width:22px; height:22px; }
+  .btn-kakao span{ font-size:1.02rem; }
+}
+
+@media (max-width:360px){
+  .btn-kakao{ padding:0 16px; }
+}
+
 .hero .under{
   margin:14px 0 0;
   color:var(--ink-2);
@@ -492,7 +550,9 @@ h2{
   line-height:1.72;
 }
 
-.band .btn-call{ margin-top:0; align-self:start; justify-content:center; }
+.band .cta-btns{ align-self:start; align-items:stretch; }
+.band .btn-call{ align-self:stretch; justify-content:center; }
+.band .btn-kakao{ align-self:stretch; }
 
 @media (max-width:360px){
   .band{ padding:16px; }
@@ -500,7 +560,7 @@ h2{
 
 @media (min-width:760px){
   .band{ grid-template-columns:1fr auto; align-items:center; gap:30px; }
-  .band .btn-call{ align-self:center; }
+  .band .cta-btns{ align-self:center; }
 }
 
 /* products */
@@ -796,12 +856,21 @@ h2{
   color:#FBF0DC;
 }
 
-.foot .btn-call{
+.foot .cta-btns{
   margin-top:24px;
+  align-items:stretch;
+}
+
+.foot .btn-call{
   --btn-1:#F3E4C9;
   --btn-2:#E2CEAC;
   --btn-ink:#2C1C10;
+  justify-content:center;
   box-shadow:0 16px 26px -16px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+.foot .btn-kakao{
+  box-shadow:0 16px 26px -16px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.55);
 }
 
 .nowrap{ white-space:nowrap; }
@@ -832,7 +901,7 @@ h2{
     justify-content:space-between;
     gap:40px;
   }
-  .foot .btn-call{ margin-top:0; flex:none; }
+  .foot .cta-btns{ margin-top:0; flex:none; }
   .foot-left{ max-width:46ch; }
   .foot .small, .foot .legal{ margin-left:0; }
 }
@@ -891,6 +960,9 @@ h2{
       <path d="M6.4 3.6c.9-.4 1.9 0 2.3.9l1 2.1c.3.7.1 1.5-.5 2l-1.1 1c1 2 2.7 3.7 4.7 4.7l1-1.1c.5-.6 1.3-.8 2-.5l2.1 1c.9.4 1.3 1.4.9 2.3l-.7 1.6c-.3.8-1.1 1.3-2 1.2C10.9 18.9 5.1 13.1 4.3 7c-.1-.9.4-1.7 1.2-2z"/>
     </g>
   </symbol>
+  <symbol id="i-kakao" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 3C6.48 3 2 6.58 2 11c0 2.78 1.87 5.23 4.68 6.7l-1.05 3.48c-.08.27.22.5.46.35l4.16-2.77c.55.08 1.13.14 1.75.14 5.52 0 10-3.58 10-8S17.52 3 12 3z"/>
+  </symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 20c0-8 6-14 14-14 0 8-6 14-14 14z"/>
@@ -913,11 +985,17 @@ h2{
       <h1>자연의 원리로 살피는,<br>나에게 맞는 한 끼</h1>
       <p class="sub">현미와 잡곡, 제철 채소, 그리고 체질. 자하생식원은 한 사람의 결에 맞춘 체질생식을 함께 세우는 곳입니다.</p>
 
-      <a class="btn-call" href="tel:010-2636-9738">
-        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>
-        <span>전화 상담</span>
-        <strong>010-2636-9738</strong>
-      </a>
+      <div class="cta-btns">
+        <a class="btn-call" href="tel:010-2636-9738">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span>전화 상담</span>
+          <strong>010-2636-9738</strong>
+        </a>
+        <a class="btn-kakao" href="https://open.kakao.com/o/s7pq2X1i">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kakao"/></svg>
+          <span>카카오 상담</span>
+        </a>
+      </div>
       <p class="under">전화 주시면 지금 드시는 것과 생활을 여쭙고, 함께 방법을 정합니다.</p>
     </div>
 
@@ -1057,11 +1135,17 @@ h2{
   <section aria-label="전화 상담 안내">
     <div class="band">
       <p>여섯 갈래 중 어디에 가까운지 혼자 정하기 어려우시면, 전화로 편하게 여쭤보세요. 지금 드시는 것만으로도 충분히 함께 살펴볼 수 있습니다.</p>
-      <a class="btn-call" href="tel:010-2636-9738">
-        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>
-        <span>전화 상담</span>
-        <strong>010-2636-9738</strong>
-      </a>
+      <div class="cta-btns">
+        <a class="btn-call" href="tel:010-2636-9738">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span>전화 상담</span>
+          <strong>010-2636-9738</strong>
+        </a>
+        <a class="btn-kakao" href="https://open.kakao.com/o/s7pq2X1i">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kakao"/></svg>
+          <span>카카오 상담</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -1224,11 +1308,17 @@ h2{
       <p class="small"><strong>자하생식원 · 생명과건강</strong><br>상담 전화 010-2636-9738</p>
       <p class="legal">이 페이지에 소개한 제품은 식품이며, 질병의 예방이나 치료를 위한 의약품이 아닙니다. 드시는 양과 방법은 체질 상담에서 안내드립니다.</p>
     </div>
-    <a class="btn-call" href="tel:010-2636-9738">
-      <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>
-      <span>전화 상담</span>
-      <strong>010-2636-9738</strong>
-    </a>
+    <div class="cta-btns">
+      <a class="btn-call" href="tel:010-2636-9738">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>
+        <span>전화 상담</span>
+        <strong>010-2636-9738</strong>
+      </a>
+      <a class="btn-kakao" href="https://open.kakao.com/o/s7pq2X1i">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kakao"/></svg>
+        <span>카카오 상담</span>
+      </a>
+    </div>
   </div>
 </footer>
 
