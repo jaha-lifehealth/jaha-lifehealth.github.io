@@ -750,42 +750,6 @@ h2{
   transform:translateX(2px);
 }
 
-.others .dot{
-  flex:none;
-  color:var(--ink-2);
-  opacity:.6;
-}
-
-/* 두 링크가 한 줄에 나란히 오는 줄(야채톡 · Abc톡): 링크가 줄 전체를 차지하지 않고 왼쪽에 붙어 나란히 선다 */
-.others li.split{
-  gap:0;
-  flex-wrap:wrap;
-}
-
-.others li.split a{
-  flex:0 1 auto;
-  gap:7px;
-  padding-right:4px;
-}
-
-.others li.split a + .dot + a{
-  padding-left:4px;
-}
-
-.others li.split a .label{
-  flex:none;
-}
-
-/* 좌우 폭이 아주 좁은 화면에서는 두 링크가 한 줄에 들어가도록 글자와 간격을 살짝 줄인다 */
-@media (max-width:430px){
-  .others li.split a{
-    gap:5px;
-    font-size:.95rem;
-  }
-  .others li.split a .arrow{ width:15px; height:15px; }
-  .others li.split .dot{ font-size:.9rem; }
-}
-
 /* 밥상 gallery */
 
 .grid-photo{
@@ -1264,15 +1228,21 @@ h2{
         <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
         <a href="https://blog.naver.com/ohjmoh/223617293345"><span class="label">다시마 · 톳 · 미역귀 가루</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </li>
-      <li class="split">
-        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
-        <a href="https://blog.naver.com/ohjmoh/223617339810"><span class="label">국산유기농 야채톡</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <span class="dot" aria-hidden="true">·</span>
-        <a href="https://blog.naver.com/ohjmoh/223642474374"><span class="label">Abc톡</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </li>
       <li>
         <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
         <a href="https://blog.naver.com/ohjmoh/223428705213"><span class="label">국산유기농 레몬가루</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <a href="https://blog.naver.com/ohjmoh/223617339810"><span class="label">국산유기농 야채톡</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <a href="https://blog.naver.com/ohjmoh/223642474374"><span class="label">국산 Abc톡</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <a href="https://blog.naver.com/ohjmoh/223934303214"><span class="label">국산무산파래참김</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </li>
       <li>
         <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
