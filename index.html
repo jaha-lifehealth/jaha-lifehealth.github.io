@@ -45,6 +45,8 @@
   --clay:#A15A31;
   --clay-ink:#8B4B25;
   --link-line:rgba(139,75,37,.38);
+  --row-hover:rgba(161,90,49,.08);
+  --row-press:rgba(161,90,49,.15);
   --leaf:#4C6436;
   --shadow:0 18px 30px -20px rgba(56,35,18,.6);
   --illu-bg:#EBDCC2;
@@ -75,6 +77,8 @@
     --clay:#E3A377;
     --clay-ink:#EDB287;
     --link-line:rgba(237,178,135,.45);
+    --row-hover:rgba(227,163,119,.12);
+    --row-press:rgba(227,163,119,.2);
     --leaf:#A9C08D;
     --shadow:0 18px 30px -20px rgba(0,0,0,.8);
     --illu-bg:#2B2117;
@@ -596,7 +600,7 @@ h2{
 
 .others{
   margin:0;
-  padding:6px 8px;
+  padding:4px 6px;
   list-style:none;
   border-radius:16px;
   background:var(--card);
@@ -607,19 +611,63 @@ h2{
 .others li{
   display:flex;
   align-items:center;
-  gap:11px;
-  padding:14px 10px;
-  font-size:1rem;
+  gap:4px;
   border-bottom:1px dashed var(--card-line);
 }
 
 .others li:last-child{ border-bottom:0; }
 
-.others .glyph{
+.others li > .glyph{
   width:18px;
   height:18px;
   flex:none;
+  margin-left:8px;
   color:var(--leaf);
+}
+
+.others a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex:1;
+  min-width:0;
+  min-height:54px;
+  padding:12px 8px 12px 7px;
+  border-radius:10px;
+  color:var(--ink);
+  font-size:1rem;
+  line-height:1.6;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .12s ease, color .12s ease;
+}
+
+.others a:hover{ background:var(--row-hover); color:var(--clay-ink); }
+.others a:active{ background:var(--row-press); color:var(--clay-ink); }
+.others a:focus-visible{ outline:2px solid var(--clay); outline-offset:-2px; }
+
+.others a .label{ flex:1; min-width:0; }
+
+.others a .arrow{
+  width:17px;
+  height:17px;
+  flex:none;
+  color:var(--ink-2);
+  opacity:.5;
+  transition:transform .12s ease, opacity .12s ease, color .12s ease;
+}
+
+.others a:hover .arrow,
+.others a:active .arrow{
+  opacity:1;
+  color:var(--clay-ink);
+  transform:translateX(2px);
+}
+
+.others .dot{
+  flex:none;
+  color:var(--ink-2);
+  opacity:.6;
 }
 
 /* 밥상 gallery */
@@ -1060,16 +1108,36 @@ h2{
   <section aria-labelledby="others-title">
     <div class="sec-head">
       <h2 id="others-title">그 밖에 상담·주문으로 준비하는 품목</h2>
-      <p>스토어에 올라 있지 않은 것도 상담 때 함께 주문하실 수 있습니다.</p>
+      <p>스토어에 올라 있지 않은 것도 상담 때 함께 주문하실 수 있습니다. 품목을 누르면 네이버 블로그의 제품 글이 열립니다.</p>
     </div>
 
     <ul class="others">
-      <li><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>무농약 생명쌀</li>
-      <li><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>유기황</li>
-      <li><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>다시마 · 톳 · 미역귀 가루</li>
-      <li><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>야채톡 · Abc톡</li>
-      <li><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>천년초 열매 분말</li>
-      <li><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>쥐눈이콩청국장 분말</li>
+      <li>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <a href="https://blog.naver.com/ohjmoh/223003415515"><span class="label">무농약 생명쌀</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <a href="https://blog.naver.com/ohjmoh/223765560069"><span class="label">유기황</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <a href="https://blog.naver.com/ohjmoh/223617293345"><span class="label">다시마 · 톳 · 미역귀 가루</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <a href="https://blog.naver.com/ohjmoh/223617339810"><span class="label">야채톡</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="https://blog.naver.com/ohjmoh/223642474374"><span class="label">Abc톡</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <a href="https://blog.naver.com/ohjmoh/223875658231"><span class="label">천년초 열매 분말</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <a href="https://blog.naver.com/ohjmoh/223528039234"><span class="label">쥐눈이콩청국장 분말</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
     </ul>
 
     <p class="note">가격은 스마트스토어에서 확인하시거나, 체질 상담 시 안내드립니다.</p>
