@@ -357,13 +357,41 @@ h2{
 }
 
 .jar{
-  display:flex;
-  flex-direction:column;
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) clamp(86px, 36%, 126px);
+  grid-template-rows:1fr auto;
+  grid-template-areas:
+    "body  photo"
+    "go    go";
+  gap:16px 18px;
   padding:22px 20px 18px;
   border-radius:22px 22px 10px 10px;
   background:var(--card);
   border:1px solid var(--card-line);
   box-shadow:var(--shadow);
+}
+
+.jar .body{
+  grid-area:body;
+  min-width:0;
+}
+
+/* 카드 오른쪽의 제품 사진 — 좁은 화면에서도 글 왼쪽, 사진 오른쪽 */
+.jar .photo{
+  grid-area:photo;
+  margin:0;
+  align-self:center;
+}
+
+.jar .photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3 / 4;
+  object-fit:cover;
+  border-radius:12px;
+  background:var(--illu-bg);
+  box-shadow:0 14px 22px -16px rgba(50,30,15,.85), inset 0 0 0 1px rgba(96,64,36,.12);
 }
 
 .jar .elem{
@@ -392,6 +420,8 @@ h2{
 }
 
 .go{
+  grid-area:go;
+  justify-self:start;
   display:inline-flex;
   align-items:center;
   gap:7px;
@@ -868,50 +898,80 @@ h2{
 
     <div class="grid grid-six">
       <article class="jar">
-        <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mok"/></svg>
-        <p class="el">목 · 木</p>
-        <h3>기원목</h3>
-        <p class="desc">나무처럼 뻗어 나가는 기운. 새로 자라나는 힘을 북돋는 결입니다.</p>
+        <div class="body">
+          <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mok"/></svg>
+          <p class="el">목 · 木</p>
+          <h3>기원목</h3>
+          <p class="desc">나무처럼 뻗어 나가는 기운. 새로 자라나는 힘을 북돋는 결입니다.</p>
+        </div>
+        <figure class="photo">
+          <img src="giwon-mok.jpg" width="450" height="600" loading="lazy" alt="기원목 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+        </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12527035009">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
 
       <article class="jar">
-        <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-hwa"/></svg>
-        <p class="el">화 · 火</p>
-        <h3>기원화</h3>
-        <p class="desc">따뜻하게 피어오르는 기운. 몸을 덥히고 힘을 모으는 결입니다.</p>
+        <div class="body">
+          <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-hwa"/></svg>
+          <p class="el">화 · 火</p>
+          <h3>기원화</h3>
+          <p class="desc">따뜻하게 피어오르는 기운. 몸을 덥히고 힘을 모으는 결입니다.</p>
+        </div>
+        <figure class="photo">
+          <img src="giwon-hwa.jpg" width="450" height="600" loading="lazy" alt="기원화 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+        </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12529366102">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
 
       <article class="jar">
-        <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-to"/></svg>
-        <p class="el">토 · 土</p>
-        <h3>기원토</h3>
-        <p class="desc">품어 안고 가운데를 잡는 기운. 먹은 것을 받아들이는 결입니다.</p>
+        <div class="body">
+          <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-to"/></svg>
+          <p class="el">토 · 土</p>
+          <h3>기원토</h3>
+          <p class="desc">품어 안고 가운데를 잡는 기운. 먹은 것을 받아들이는 결입니다.</p>
+        </div>
+        <figure class="photo">
+          <img src="giwon-to.jpg" width="450" height="600" loading="lazy" alt="기원토 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+        </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12529976550">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
 
       <article class="jar">
-        <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-geum"/></svg>
-        <p class="el">금 · 金</p>
-        <h3>금기원</h3>
-        <p class="desc">거두어 매듭짓는 기운. 흩어지지 않게 단단히 다스리는 결입니다.</p>
+        <div class="body">
+          <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-geum"/></svg>
+          <p class="el">금 · 金</p>
+          <h3>금기원</h3>
+          <p class="desc">거두어 매듭짓는 기운. 흩어지지 않게 단단히 다스리는 결입니다.</p>
+        </div>
+        <figure class="photo">
+          <img src="giwon-geum.jpg" width="450" height="600" loading="lazy" alt="금기원 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+        </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12533358406">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
 
       <article class="jar">
-        <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-su"/></svg>
-        <p class="el">수 · 水</p>
-        <h3>수기원</h3>
-        <p class="desc">깊이 흐르며 모으는 기운. 채우고 가라앉히는 결입니다.</p>
+        <div class="body">
+          <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-su"/></svg>
+          <p class="el">수 · 水</p>
+          <h3>수기원</h3>
+          <p class="desc">깊이 흐르며 모으는 기운. 채우고 가라앉히는 결입니다.</p>
+        </div>
+        <figure class="photo">
+          <img src="giwon-su.jpg" width="450" height="600" loading="lazy" alt="수기원 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+        </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12533982596">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
 
       <article class="jar">
-        <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-sanghwa"/></svg>
-        <p class="el">상화 · 相火</p>
-        <h3>상화기원</h3>
-        <p class="desc">위에서 밝게 비추는 기운. 몸의 윗부분 흐름을 살피는 결입니다.</p>
+        <div class="body">
+          <svg class="elem" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-sanghwa"/></svg>
+          <p class="el">상화 · 相火</p>
+          <h3>상화기원</h3>
+          <p class="desc">위에서 밝게 비추는 기운. 몸의 윗부분 흐름을 살피는 결입니다.</p>
+        </div>
+        <figure class="photo">
+          <img src="giwon-sanghwa.jpg" width="450" height="600" loading="lazy" alt="상화기원 제품 — 주황색 라벨을 두른 흰색 병이 초록 잎 사이 바위 위에 놓여 있다">
+        </figure>
         <a class="go" href="https://smartstore.naver.com/lifehealth-or-kr/products/12534071927">스마트스토어에서 보기 <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
