@@ -922,6 +922,32 @@ h2{
   color:#B9A488;
 }
 
+.foot .biz{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px 18px;
+  margin:26px 0 0;
+  padding:16px 0 0;
+  border-top:1px solid rgba(246,234,214,.14);
+  list-style:none;
+  font-size:.82rem;
+  line-height:1.7;
+  color:#D2C0A4;
+}
+
+.foot .biz .k{
+  margin-right:6px;
+  color:#A8937A;
+}
+
+@media (min-width:900px){
+  .foot .biz{
+    display:grid;
+    grid-template-columns:repeat(3, max-content);
+    gap:2px 28px;
+  }
+}
+
 @media (min-width:760px){
   .foot-inner{
     display:flex;
@@ -1389,6 +1415,16 @@ h2{
         <span>카카오 상담</span>
       </a>
     </div>
+  </div>
+  <div class="wrap">
+    <ul class="biz" aria-label="사업자 정보">
+      <li><span class="k">상호</span>생명과 건강</li>
+      <li><span class="k">대표</span>오종민</li>
+      <li><span class="k">사업자등록번호</span>410-09-77295 (간이과세자)</li>
+      <li><span class="k">통신판매업신고</span>제 2025-광주광산-1153 호</li>
+      <li><span class="k">사업장 소재지</span>광주광역시 광산구 산음안길 9-8 (지산동)</li>
+      <li><span class="k">상담·고객센터</span>010-2636-9738</li>
+    </ul>
   </div>
 </footer>
 
